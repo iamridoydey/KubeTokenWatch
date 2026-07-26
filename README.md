@@ -114,6 +114,11 @@ curl -X POST http://localhost:5000/diagnose \
 ### View traces in SigNoz
 Open your SigNoz dashboard (typically `http://localhost:8080`), go to **Traces**, and look for the `kube-token-watch` service. Each diagnosis produces an `llm_call` span (and an `llm_call_followup` span once the Kubernetes tool is used) tagged with cost, tokens, model, user, and namespace.
 
+### Dashboards That shows real insights
+![dashboard1](./diagrams/dashboard1.png)
+![dashboard2](./diagrams/dashboard2.png)
+
+
 ## Project structure
 
 ```
@@ -140,8 +145,3 @@ KubeTokenWatch/
 ## AI assistance disclosure
 
 This project was built with assistance from an AI assistant (Claude, by Anthropic), used for architecture discussion, code implementation, debugging, and documentation. All requirements, design decisions (e.g. event-based Kubernetes discovery instead of hardcoding resource types, the CLI+API shared-core structure, the switch to a more tool-call-reliable model, delta temporality for short-lived CLI metric exports), and testing against a real cluster were done by me.
-
-## Notes / future extensions
-- Add a `--all-namespaces` flag to the CLI for cluster-wide scans
-- Add Services/Ingress health checks (no matching endpoints, etc.)
-- Add a per-user daily budget cap that blocks further diagnosis requests once exceeded
