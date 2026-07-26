@@ -1,0 +1,23 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Environment variables (contains your real API key — never commit this)
+.env
+
+# OS-specific
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+
+
+pours
